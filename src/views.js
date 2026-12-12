@@ -62,7 +62,7 @@ function field({ name, label, type = 'text', value = '', help, error, autocomple
 
 function loginPage({ values = {}, message } = {}) {
   return layout({
-    title: 'Iniciar sessão',
+    title: 'Start Session',
     body: html`
       ${message && html`<p class="erro" role="alert">${message}</p>`}
       <form method="post" action="/entrar">
