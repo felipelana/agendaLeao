@@ -35,7 +35,7 @@ function sameToken(a, b) {
   return left.length === right.length && crypto.timingSafeEqual(left, right);
 }
 
-function createApp({ db, now = Date.now, secureCookie = false }) {
+function createApp({ db, now = Date.now, secureCookie = false, publicHost }) {
   const auth = createAuth({ db, now });
   const contacts = createContacts({ db });
   const app = express();
@@ -49,9 +49,10 @@ function createApp({ db, now = Date.now, secureCookie = false }) {
 
   app.use((req, res, next) => {
     res.set(SECURITY_HEADERS);
-    // Só aceita o próprio endereço local (protege contra DNS rebinding).
+    // Só aceita o endereço local e, se configurado, o domínio público (protege contra DNS rebinding).
     const port = req.socket.localPort;
     const allowed = [`127.0.0.1:${port}`, `localhost:${port}`];
+    if (publicHost) allowed.push(publicHost);
     if (!allowed.includes(req.headers.host)) return forbidden(res);
     if (req.method !== 'GET' && req.method !== 'HEAD') {
       const scheme = secureCookie ? 'https' : 'http';

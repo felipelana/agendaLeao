@@ -9,7 +9,11 @@ const port = Number(process.env.PORT) || 3000;
 const host = process.env.HOST || '127.0.0.1';
 const file = process.env.AGENDA_DB || path.join(__dirname, '..', 'data', 'agenda.db');
 
-const app = createApp({ db: openDatabase(file), secureCookie: process.env.COOKIE_SECURE === '1' });
+const app = createApp({
+  db: openDatabase(file),
+  secureCookie: process.env.COOKIE_SECURE === '1',
+  publicHost: process.env.PUBLIC_HOST,
+});
 
 app.listen(port, host, (error) => {
   if (error) {

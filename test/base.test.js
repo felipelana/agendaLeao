@@ -52,6 +52,21 @@ test('pedido com Host estranho é recusado', async (t) => {
   assert.strictEqual(status, 403);
 });
 
+test('o domínio público configurado é aceite', async (t) => {
+  const { base } = await startApp(t, { publicHost: 'agenda.example' });
+  const status = (host) =>
+    new Promise((resolve, reject) => {
+      const req = http.request(`${base}/entrar`, { headers: { host } }, (res) => {
+        res.resume();
+        resolve(res.statusCode);
+      });
+      req.on('error', reject);
+      req.end();
+    });
+  assert.strictEqual(await status('agenda.example'), 200);
+  assert.strictEqual(await status('atacante.example'), 403);
+});
+
 test('o template escapa os valores', () => {
   const out = html`<p title="${'"\'&'}">${'<script>alert(1)</script>'}</p>`.toString();
   assert.strictEqual(out, '<p title="&quot;&#39;&amp;">&lt;script&gt;alert(1)&lt;/script&gt;</p>');

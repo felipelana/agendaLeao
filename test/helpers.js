@@ -5,10 +5,10 @@ const { openDatabase } = require('../src/db');
 
 const PASSWORD = 'uma senha bem longa';
 
-async function startApp(t) {
+async function startApp(t, options = {}) {
   const db = openDatabase(':memory:');
   const clock = { time: Date.parse('2026-01-01T09:00:00Z') };
-  const app = createApp({ db, now: () => clock.time });
+  const app = createApp({ db, now: () => clock.time, ...options });
   const server = await new Promise((resolve) => {
     const s = app.listen(0, '127.0.0.1', () => resolve(s));
   });

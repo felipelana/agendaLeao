@@ -24,6 +24,7 @@ Para os testes: `npm test`.
 | `PORT` | `3000` | Porta do servidor |
 | `AGENDA_DB` | `data/agenda.db` | Ficheiro da base de dados |
 | `COOKIE_SECURE` | (desligado) | `1` apenas se a aplicação for servida por HTTPS |
+| `PUBLIC_HOST` | (nenhum) | Domínio público aceite além do endereço local, sem `https://`. Exige HTTPS e `COOKIE_SECURE=1` |
 
 No PowerShell, por exemplo: `$env:PORT = 4000; npm start`.
 
